@@ -4,14 +4,15 @@ This folder holds the course's AI tutors. `tutors.md` is the page students see i
 
 ```
 book/tutors/
-├── tutors.md                  landing page in the book: how to use + one table row per session
+├── tutors.md                  landing page in the book: how to use + one card per topic
 ├── README.md                  this file (not part of the book)
 ├── _tools/
 │   ├── template.html          the web tutor page (step rail + chat that calls Claude)
+│   ├── prompt_template.md     shared tutor instructions, filled from session.json → prompt
 │   └── build_tutor.py         builds tutor.html and paste_into_any_chatbot.md for one session
 └── moderated_regression/      one folder per topic (book chapter), named after the topic
-    ├── session.json           title, heading, subtitle, storage_key, artifact_url
-    ├── system_prompt.md       tutor instructions (pedagogy + session context)
+    ├── session.json           title, heading, subtitle, storage_key, artifact_url, prompt (topic details)
+    ├── system_prompt.md       GENERATED from prompt_template.md when session.json has a prompt block
     ├── worked_solutions.md    answer key: one "## STEP n" section per step, with code, exact numbers,
     │                          common mistakes and a check question
     ├── steps.json             steps shown in the web tutor: title, ex (notebook exercise), task, open,
@@ -33,11 +34,11 @@ book/tutors/
 
 1. Copy `moderated_regression/` to `<topic>/`.
 2. Rewrite `worked_solutions.md` from the chapter's exercise notebook, running the code to get the numbers. Keep one `## STEP n` section per step.
-3. Edit `steps.json` (same steps, student-facing text, no answers, a `read` link per step) and the session parts of `system_prompt.md` (topic, notebook name, research question, final exam question).
+3. Edit `steps.json` (same steps, student-facing text, no answers, a `read` link per step) and the `prompt` block in `session.json` (topic, chapter, notebook, tools, terms, focus, scope, exam question, goal). The build fills `_tools/prompt_template.md` with it and writes `system_prompt.md`. Without a `prompt` block the build uses the folder's own `system_prompt.md`.
 4. Edit `session.json`: new `heading`, `subtitle`, and a unique `storage_key` (e.g. `psy111-logistic-regression`).
 5. Run `python book/tutors/_tools/build_tutor.py book/tutors/<topic>`.
 6. Publish `tutor.html` as a Claude artifact (it uses the artifact `sample` capability to call Claude), share it so that anyone with the link can open it, and put its link in `session.json` → `artifact_url`.
-7. Add a row to the table in `tutors.md`, and an entry for the tutor file under `downloads` in its front matter (with a `filename`, so the browser downloads it instead of opening it).
+7. Add a card to the right part of `tutors.md`, with the Claude link, the tutor file (`{download}`) and the chapter link. Keep worked solutions off that page: they ship only inside the tutor.
 
 Outside Claude artifacts the HTML page cannot call a model; it then shows a "Copy tutor prompt" fallback.
 The Markdown sources in session folders are excluded from the book build (see `exclude` in `myst.yml`) and offered as downloads only.
