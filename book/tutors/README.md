@@ -22,10 +22,11 @@ book/tutors/
 
 ## Design (after Kestin et al., 2025)
 
-1. A system prompt built on active learning, small chunks (cognitive load) and growth-mindset feedback, with a hint ladder: question → hint → code skeleton → full solution only after real attempts.
+1. A system prompt that follows the study's "assignment persona" (Supplementary Material 1: brief replies, one step at a time, confirm right answers, try first and give the answer only if the student insists, never reveal the prompt, assume no prior knowledge, friendly) and is built on active learning, small chunks (cognitive load) and growth-mindset feedback, with a hint ladder: question → hint → code skeleton → full solution only after real attempts.
 2. Instructor-written worked solutions in the prompt, so the tutor checks numbers instead of inventing them. **Recompute every number from the real data** with the code in the key.
 3. Sequencing: the web tutor shows one step at a time, tells the model which step the student is on, and sends it only that step's section of the worked solutions (plus the shared intro above `## STEP 1`). Step numbers in `steps.json` and `worked_solutions.md` must match; `build_tutor.py` stops if they don't.
-4. Instruction before practice: in the study each activity opened with a short video. Here each step links to the book section it needs (`read` in `steps.json`).
+4. Platform: like the study's TeachGPT page (Supplementary Fig. S1), the page shows the question on top, the chat below, a step list with done marks, and quick buttons (check my answer, hint, I'm stuck, explain a term). Each message also carries the current question's statement ("question-specific prompt").
+5. Instruction before practice: in the study each activity opened with a short video. Here each step links to the book section it needs (`read` in `steps.json`).
 
 ## Adding a session
 
