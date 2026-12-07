@@ -21,9 +21,22 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 folder = Path(sys.argv[1])
 meta = json.loads((folder / "session.json").read_text(encoding="utf-8"))
-prompt = (folder / "system_prompt.md").read_text(encoding="utf-8")
 key = (folder / "worked_solutions.md").read_text(encoding="utf-8")
 steps = json.loads((folder / "steps.json").read_text(encoding="utf-8"))
+
+# If session.json has a "prompt" block, system_prompt.md is generated from the shared
+# _tools/prompt_template.md; otherwise the session's own system_prompt.md is used as written.
+if "prompt" in meta:
+    fields = dict(meta["prompt"])
+    fields.setdefault("topic_lower", fields["topic"][0].lower() + fields["topic"][1:])
+    core = [i for i, s in enumerate(steps, 1) if not s["ex"].lower().startswith("voluntary")]
+    fields["last_core"] = core[-1]
+    fields["last_note"] = (f", or Step {len(steps)} if they do the voluntary part" if core[-1] < len(steps) else "")
+    template = (here / "prompt_template.md").read_text(encoding="utf-8")
+    prompt = template.format(**fields)
+    (folder / "system_prompt.md").write_text(prompt, encoding="utf-8")
+else:
+    prompt = (folder / "system_prompt.md").read_text(encoding="utf-8")
 
 # Split the key into its shared intro and one section per "## STEP n". The web tutor sends the
 # model only the section of the step the student is on (one question at a time, as in Kestin et al.).
@@ -90,8 +103,12 @@ data = json.dumps({"steps": steps, "prompt": prompt, "key": key, "keyIntro": key
                    "paste": paste},
                   ensure_ascii=False).replace("<", "\\u003c")
 page = (here / "template.html").read_text(encoding="utf-8")
-for name, value in {"__TITLE__": meta["title"], "__HEADING__": meta["heading"],
-                    "__SUBTITLE__": meta["subtitle"]}.items():
+topic = meta["heading"].split(": ", 1)[-1]
+search = (f"A step-by-step AI tutor for the PSY111 course exercises on {topic}. Students follow a list of steps "
+          "on the left and chat with a tutor that asks questions and gives hints before answers. It works like a "
+          "teaching assistant chat or an interactive worksheet.")
+for name, value in {"__TITLE__": meta["heading"], "__HEADING__": meta["heading"],
+                    "__SUBTITLE__": meta["subtitle"], "__SEARCH__": search}.items():
     page = page.replace(name, html.escape(value))
 page = page.replace("__STOREKEY__", meta["storage_key"]).replace("__DATA__", data)
 (folder / "tutor.html").write_text(page, encoding="utf-8")
