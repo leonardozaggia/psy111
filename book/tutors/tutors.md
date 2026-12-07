@@ -12,16 +12,16 @@ The tutor can still be wrong. If something looks off, ask in class.
 
 ## How to use a tutor
 
-1. Open the session's exercise notebook next to the tutor.
+1. Read the chapter first, then open its exercise notebook next to the tutor. Each step in the tutor links to the part of the chapter it needs.
 2. Choose one way to run the tutor:
    - **Open the tutor**: the web tutor in Claude (needs a free claude.ai account). Steps on the left, chat on the right.
    - **Any chatbot**: download *paste into any chatbot*, paste the whole text as your first message in Claude, ChatGPT or another assistant, and start.
 3. Work through the steps. Paste your code, output or error messages, and explain your thinking.
 
-## Sessions
+## Tutors by topic
 
-| Session | Topic | Open the tutor | Downloads |
-|---|---|---|---|
-| 8 | Moderated regression ([chapter](../statistics/4_Moderated_Reg/0_Introduction.md)) | [Open in Claude](https://claude.ai/artifact/EN38cf2sy2Ke9CoyriLAy5) | {download}`paste into any chatbot <S08_moderated_reg/paste_into_any_chatbot.md>` · {download}`tutor page (HTML) <S08_moderated_reg/tutor.html>` · {download}`system prompt <S08_moderated_reg/system_prompt.md>` · {download}`worked solutions <S08_moderated_reg/worked_solutions.md>` |
+| Topic | Open the tutor | Downloads |
+|---|---|---|
+| Moderated regression ([chapter](../statistics/4_Moderated_Reg/0_Introduction.md)) | [Open in Claude](https://claude.ai/artifact/EN38cf2sy2Ke9CoyriLAy5) | {download}`paste into any chatbot <moderated_regression/paste_into_any_chatbot.md>` · {download}`tutor page (HTML) <moderated_regression/tutor.html>` · {download}`system prompt <moderated_regression/system_prompt.md>` · {download}`worked solutions <moderated_regression/worked_solutions.md>` |
 
-More sessions will be added here over the semester.
+More topics will be added here over the semester.

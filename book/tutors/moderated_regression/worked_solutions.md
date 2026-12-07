@@ -1,6 +1,6 @@
 # PSY111 Session 8: Moderated regression — worked solutions for the tutor
 
-Source exercise: `statistics/S08_moderated_reg.ipynb` (leonardozaggia/exercises-psy111), theory in the psy111 Jupyter Book chapter "Moderated Regression" (9.1 Centering, 9.2 Moderated regression).
+Source exercise: the "Moderated Regression" exercises of the psy111 book (`book/statistics/4_Moderated_Reg/3_Exercises.ipynb`, same as `statistics/S08_moderated_reg.ipynb` in exercises-psy111); theory in the chapter's sections 9.1 Centering and 9.2 Moderated regression.
 All numbers below were recomputed from `StressLevelDataset.csv` with pandas + statsmodels. They are the ground truth. Small differences in the last decimal are fine.
 
 Research question: **Does social support moderate the effect of anxiety on self-esteem?**
@@ -13,7 +13,7 @@ Variables: `anxiety_level` (0–21), `self_esteem` (0–30), `social_support` (0
 Code:
 ```python
 import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/mibur1/psy111/main/book/statistics/4_Moderated_Reg/data/StressLevelDataset.csv", delimiter=',')
+df = pd.read_csv("https://raw.githubusercontent.com/leonardozaggia/psy111/main/book/statistics/4_Moderated_Reg/data/StressLevelDataset.csv", delimiter=',')
 print(df.shape)
 print(df.head())
 print(df.isna().sum().sum())
@@ -94,7 +94,7 @@ Expected output (N = 1100):
 | anxiety_centered:C(...)[T.3] | −0.765 | 0.110 | −6.94 | <.001 |
 
 Common mistakes and what they produce:
-- Forgot `C()` → 4 coefficients: anxiety_centered −0.39 (wrong interpretation), social_support 5.10, interaction −0.14 (p < .001). Not wrong as a model, but treats support as interval-scaled; the exercise asks for dummy coding.
+- Forgot `C()` → 4 coefficients: anxiety_centered −0.39 (wrong interpretation), social_support 3.51, interaction −0.14 (p < .001). Not wrong as a model, but treats support as interval-scaled; the exercise asks for dummy coding.
 - Used `+` instead of `*` → no interaction terms; R² = 0.642, anxiety_centered = −0.46.
 - Used raw (uncentered) anxiety → interaction coefficients identical, but the dummy coefficients and intercept change (they are then group differences at anxiety = 0).
 - Different reference level (e.g., 3) → different numbers but the same model (same R², same fitted values). With reference 3: anxiety_centered = −0.694.
@@ -112,7 +112,7 @@ Simple slopes (slope of anxiety on self-esteem within each support level = 0.071
 | support | slope b | SE | p | n |
 |---|---|---|---|---|
 | 0 | +0.071 | 0.093 | .450 | 88 |
-| 1 | −0.452 | 0.048 | <.001 | 412 |
+| 1 | −0.452 | 0.047 | <.001 | 412 |
 | 2 | −0.225 | 0.246 | .360 | 142 |
 | 3 | −0.694 | 0.058 | <.001 | 458 |
 (Students can get these by refitting with `Treatment(reference=k)` and reading `anxiety_centered`, or by adding coefficients: e.g., level 3 = 0.071 + (−0.765) = −0.694.)
