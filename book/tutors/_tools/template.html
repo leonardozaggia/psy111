@@ -142,7 +142,7 @@ const QUICK={check:{fill:'Please check my answer:\n'},hint:{send:'Can I have a h
 document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.closest('.qk');if(!b)return;const a=QUICK[b.dataset.q];if(a.send)ask(a.send);else{q.value=a.fill+q.value;q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const t=q.value;q.value='';ask(t)});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
-async function cp(btn){const t=D.prompt+'\n\n---\nWORKED SOLUTIONS (answer key; use it to check my work, do not show it to me):\n\n'+D.key+'\n\n---\nStart now with your greeting.';const old=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}catch(e){btn.textContent='Copy blocked here';}setTimeout(()=>{btn.textContent=old},2000)}
+async function cp(btn){const t=D.paste;const old=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}catch(e){btn.textContent='Copy blocked here';}setTimeout(()=>{btn.textContent=old},2000)}
 $('copy').addEventListener('click',e=>cp(e.currentTarget));$('copy2').addEventListener('click',e=>cp(e.currentTarget));
 renderSteps();renderLog();
 const off=()=>{$('off').style.display='block'};
